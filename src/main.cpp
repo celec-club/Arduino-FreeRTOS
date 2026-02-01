@@ -11,7 +11,7 @@ TaskHandle_t BlinkTaskHandle = NULL;
 TaskHandle_t BlinkFastTaskHandle = NULL;
 
 // Declare task functions
-void BlinkTask(void* parameter) {
+void BlinkTask(void* pv) {
   for (;;) {  // Infinite loop
     xSemaphoreTake(ledMutex, portMAX_DELAY);
     xSemaphoreTake(serialMutex, portMAX_DELAY);
@@ -28,7 +28,7 @@ void BlinkTask(void* parameter) {
   }
 }
 
-void BlinkFastTask(void* parameter) {
+void BlinkFastTask(void* pv) {
   for (;;) {  // Infinite loop
     xSemaphoreTake(ledMutex, portMAX_DELAY);
     xSemaphoreTake(serialMutex, portMAX_DELAY);
